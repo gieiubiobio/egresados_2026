@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evaluación de la carrera PEM UBB</title>
+<meta name="claude:search" content="Formulario online de seis preguntas para que estudiantes por egresar de Pedagogía en Educación Matemática evalúen la carrera, su perfil de egreso y su trayectoria formativa. Una columna con escalas, opciones y una pregunta abierta, en azul y burdeos institucional. También llamado encuesta de egreso o cuestionario de evaluación del perfil de egreso.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: formal, sereno, institucional; una encuesta de egreso que se respeta.
+   IDEA: hoja de evaluación universitaria sobre papel cuadriculado de matemática.
+   PICTURE: el formulario mismo, una columna clara bajo una cabecera azul con ejes y curva.
+   COLOUR and TYPE: azul UBB #004899 dominante, burdeos #B5004B acento, gris #B9BBBB; Montserrat.
+   LAYOUT: cabecera de banda completa, columna de 720px, tarjetas numeradas por pregunta. */
+:root{color-scheme:light dark;--bg:light-dark(#f3f5f9,#0c1626);--card:light-dark(#fff,#132238);--ink:light-dark(#0b2d5e,#e6edf7);--mute:light-dark(#55657d,#9fb0c8);--line:light-dark(#d9dee6,#2a3b55);--blue:#004899;--acc:#B5004B;--accSoft:light-dark(#fbe8f0,#3a1326)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2{text-wrap:balance;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;background:#004899;color:#fff;padding:clamp(28px,5vw,56px) max(5vw,16px) clamp(64px,8vw,96px);overflow:hidden}
+.hero svg.bgfx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .in{position:relative;max-width:720px;margin:0 auto}
+.pill{display:inline-block;background:var(--acc);color:#fff;font-weight:700;font-size:13px;letter-spacing:.02em;padding:6px 14px;border-radius:999px;margin-bottom:18px}
+.hero h1{font-size:clamp(30px,5.4vw,46px);line-height:1.08;font-weight:800}
+.hero p{max-width:60ch;margin:14px 0 0;font-size:16.5px;color:#dbe6f6}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:20px;font-size:14px;color:#c6d6ee}
+.meta b{color:#fff}
+</style>
+<header class="hero">
+  <svg class="bgfx" aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1200 420">
+    <defs><pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#fff" stroke-opacity=".07"/></pattern></defs>
+    <rect width="1200" height="420" fill="url(#g)"/>
+    <path d="M0 360H1200M760 0V420" stroke="#fff" stroke-opacity=".18" stroke-width="2"/>
+    <path d="M520 400C680 380 760 300 860 200S1060 40 1200 30" fill="none" stroke="#B5004B" stroke-width="5"/>
+    <path d="M560 60C700 120 820 240 940 300S1120 360 1200 350" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-dasharray="6 8"/>
+    <text x="1060" y="230" fill="#fff" fill-opacity=".08" font-size="120" font-family="serif">π</text>
+    <text x="880" y="110" fill="#fff" fill-opacity=".08" font-size="96" font-family="serif">∑</text>
+  </svg>
+  <div class="in">
+    <span class="pill">Pedagogía en Educación Matemática · UBB</span>
+    <h1>Evaluación de la carrera y del perfil de egreso</h1>
+    <p>Estás por egresar. Cuéntanos cómo fue tu trayectoria formativa y en qué medida la carrera te permitió alcanzar el perfil de egreso. Tus respuestas sirven para mejorar la formación de las próximas generaciones.</p>
+    <div class="meta"><span><b>6</b> preguntas</span><span>Aprox. <b>5 minutos</b></span><span>Facultad de Educación y Humanidades</span></div>
+  </div>
+</header>
+
+<style>
+main{max-width:720px;margin:-48px auto 0;padding:0 16px 56px;position:relative}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px clamp(18px,3.5vw,30px) 24px;margin-bottom:16px;box-shadow:0 1px 2px rgb(0 0 0 / .04)}
+.q.err{border-color:var(--acc);box-shadow:0 0 0 2px var(--accSoft)}
+.qh{display:flex;gap:14px;align-items:flex-start}
+.num{flex:none;width:34px;height:34px;border-radius:10px;background:#004899;color:#fff;font-weight:800;display:grid;place-items:center;font-size:15px}
+.q h2{font-size:18px;line-height:1.35;font-weight:700}
+.req{color:var(--acc);white-space:nowrap}
+.hint{color:var(--mute);font-size:14px;margin:6px 0 0}
+.opts{display:grid;gap:8px;margin-top:16px}
+.opt{display:flex;gap:12px;align-items:center;min-height:48px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;font-size:15.5px;transition:border-color .15s,background .15s}
+.opt:hover{border-color:#004899}
+.opt input{width:20px;height:20px;accent-color:var(--acc);flex:none;margin:0}
+.opt:has(input:checked){border-color:var(--acc);background:var(--accSoft)}
+.opt:has(input:focus-visible){outline:3px solid #004899;outline-offset:2px}
+.scale{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px;margin-top:16px}
+.scale label{position:relative}
+.scale input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.scale span{display:grid;place-items:center;height:52px;border:1.5px solid var(--line);border-radius:12px;font-weight:800;font-size:19px;transition:all .15s}
+.scale input:checked+span{background:var(--acc);border-color:var(--acc);color:#fff}
+.scale input:focus-visible+span{outline:3px solid #004899;outline-offset:2px}
+.scale label:hover span{border-color:#004899}
+.ends{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--mute);margin-top:8px}
+textarea{width:100%;min-height:150px;margin-top:16px;padding:14px;border:1.5px solid var(--line);border-radius:12px;background:transparent;color:inherit;font:16px/1.5 inherit;font-family:inherit;resize:vertical}
+textarea:focus{outline:3px solid #004899;outline-offset:1px;border-color:#004899}
+.count{text-align:right;font-size:13px;color:var(--mute);margin-top:4px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-top:8px}
+.prog{font-size:14px;color:var(--mute)}
+.prog i{display:block;width:180px;height:6px;border-radius:9px;background:var(--line);margin-top:6px;overflow:hidden}
+.prog i b{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
+.btn{appearance:none;border:0;border-radius:12px;background:#004899;color:#fff;font:700 16px Montserrat,sans-serif;padding:0 26px;min-height:52px;cursor:pointer}
+.btn:hover{background:#003a7c}.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn[disabled]{opacity:.6;cursor:wait}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.msg{font-size:14.5px;margin-top:12px;color:var(--acc);font-weight:600}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+.done{display:none;text-align:center;padding:36px 24px}
+.done h2{font-size:26px;margin-bottom:8px}
+.check{width:64px;height:64px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;margin:0 auto 16px;font-size:32px;font-weight:800}
+</style>
+<main>
+<form id="f" novalidate>
+
+  <section class="q" data-q="trayectoria">
+    <div class="qh"><div class="num">1</div><div>
+      <h2>¿Cómo fue tu trayectoria en relación con el tiempo previsto en el plan de estudios? <span class="req">*</span></h2>
+      <p class="hint">Considera la duración formal de la carrera (10 semestres).</p></div></div>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="trayectoria" value="En el tiempo previsto (10 semestres)">Terminé en el tiempo previsto (10 semestres)</label>
+      <label class="opt"><input type="radio" name="trayectoria" value="1 a 2 semestres adicionales">Necesité 1 a 2 semestres adicionales</label>
+      <label class="opt"><input type="radio" name="trayectoria" value="Más de 2 semestres adicionales">Necesité más de 2 semestres adicionales</label>
+      <label class="opt"><input type="radio" name="trayectoria" value="Interrupciones (suspensión, cambio de plan u otra)">Tuve interrupciones (suspensión, cambio de plan u otra)</label>
+    </div>
+  </section>
+
+  <section class="q" data-q="nota">
+    <div class="qh"><div class="num">2</div><div>
+      <h2>¿Con qué nota evalúas la formación que recibiste en la carrera? <span class="req">*</span></h2>
+      <p class="hint">Escala de notas de 1 a 7.</p></div></div>
+    <div class="scale" style="--n:7">
+      <label><input type="radio" name="nota" value="1" aria-label="Nota 1"><span>1</span></label>
+      <label><input type="radio" name="nota" value="2" aria-label="Nota 2"><span>2</span></label>
+      <label><input type="radio" name="nota" value="3" aria-label="Nota 3"><span>3</span></label>
+      <label><input type="radio" name="nota" value="4" aria-label="Nota 4"><span>4</span></label>
+      <label><input type="radio" name="nota" value="5" aria-label="Nota 5"><span>5</span></label>
+      <label><input type="radio" name="nota" value="6" aria-label="Nota 6"><span>6</span></label>
+      <label><input type="radio" name="nota" value="7" aria-label="Nota 7"><span>7</span></label>
+    </div>
+    <div class="ends"><span>Muy deficiente</span><span>Excelente</span></div>
+  </section>
+
+  <section class="q" data-q="fortalecida">
+    <div class="qh"><div class="num">3</div><div>
+      <h2>¿Qué dimensión del perfil de egreso sientes <u>más</u> desarrollada al terminar la carrera? <span class="req">*</span></h2></div></div>
+    <div class="opts" data-dims="fortalecida"></div>
+  </section>
+
+  <section class="q" data-q="debil">
+    <div class="qh"><div class="num">4</div><div>
+      <h2>¿Qué dimensión del perfil de egreso sientes <u>menos</u> desarrollada? <span class="req">*</span></h2></div></div>
+    <div class="opts" data-dims="debil"></div>
+  </section>
+
+  <section class="q" data-q="preparacion">
+    <div class="qh"><div class="num">5</div><div>
+      <h2>¿Qué tan preparado o preparada te sientes para ejercer como profesor/a de matemática en el sistema escolar? <span class="req">*</span></h2></div></div>
+    <div class="scale" style="--n:5">
+      <label><input type="radio" name="preparacion" value="1" aria-label="1, nada preparado"><span>1</span></label>
+      <label><input type="radio" name="preparacion" value="2" aria-label="2"><span>2</span></label>
+      <label><input type="radio" name="preparacion" value="3" aria-label="3"><span>3</span></label>
+      <label><input type="radio" name="preparacion" value="4" aria-label="4"><span>4</span></label>
+      <label><input type="radio" name="preparacion" value="5" aria-label="5, totalmente preparado"><span>5</span></label>
+    </div>
+    <div class="ends"><span>Nada preparado/a</span><span>Totalmente preparado/a</span></div>
+  </section>
+
+  <section class="q" data-q="mejora">
+    <div class="qh"><div class="num">6</div><div>
+      <h2>Mirando tu trayectoria formativa, ¿qué mantendrías y qué cambiarías de la carrera para fortalecer el perfil de egreso?</h2>
+      <p class="hint">Puedes referirte a asignaturas, prácticas, metodologías, acompañamiento académico u otros aspectos.</p></div></div>
+    <textarea name="mejora" id="mejora" maxlength="2000" placeholder="Escribe aquí tu comentario"></textarea>
+    <div class="count"><span id="cnt">0</span> / 2000</div>
+  </section>
+
+  <div class="bar">
+    <div class="prog"><span id="pt">0 de 5 obligatorias respondidas</span><i><b id="pb"></b></i></div>
+    <button class="btn" id="send" type="submit">Enviar evaluación</button>
+  </div>
+  <div class="msg" id="msg" role="alert"></div>
+  <p class="note">Tu respuesta queda asociada a tu cuenta solo para evitar envíos duplicados; puedes volver a enviar y se reemplazará la anterior.</p>
+</form>
+
+<section class="q done" id="done" aria-live="polite">
+  <div class="check">✓</div>
+  <h2>¡Gracias por tu evaluación!</h2>
+  <p class="hint" id="doneTxt">Tu respuesta fue registrada. Te deseamos mucho éxito en tu ejercicio profesional.</p>
+  <div id="fallback" style="display:none;margin-top:16px">
+    <button class="btn" id="copy" type="button">Copiar mis respuestas</button>
+    <p class="hint" id="copyMsg"></p>
+  </div>
+  <button class="btn alt" id="edit" type="button" style="margin-top:16px">Revisar o modificar mis respuestas</button>
+</section>
+</main>
+
+<style>
+.admin{max-width:720px;margin:0 auto;padding:0 16px 64px;display:none}
+.admin .q h2{font-size:20px;margin-bottom:6px}
+.row{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,2fr) 3em;gap:10px;align-items:center;font-size:14px;margin:6px 0}
+.row .tr{height:10px;background:var(--line);border-radius:9px;overflow:hidden}.row .tr b{display:block;height:100%;background:var(--acc)}
+.row .n{text-align:right;font-variant-numeric:tabular-nums}
+.admin h3{font-size:15px;margin:18px 0 4px}
+</style>
+<section class="admin" id="admin">
+  <div class="q">
+    <h2>Resultados (solo visible para la coordinación)</h2>
+    <p class="hint" id="aTot"></p>
+    <div id="aBody"></div>
+    <button class="btn alt" id="csv" type="button" style="margin-top:16px">Copiar resultados en formato CSV</button>
+    <p class="hint" id="csvMsg"></p>
+  </div>
+</section>
+
+<script>
+{
+const DIMS=[
+ "Dominio del saber matemático disciplinar",
+ "Didáctica de la matemática (enseñanza y aprendizaje)",
+ "Conocimiento pedagógico, curricular y evaluativo",
+ "Desempeño en prácticas en el sistema escolar",
+ "Reflexión e investigación sobre la propia práctica",
+ "Inclusión, diversidad y ética profesional"];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.querySelectorAll("[data-dims]").forEach(box=>{
+  const n=box.dataset.dims;
+  box.innerHTML=DIMS.map(d=>`<label class="opt"><input type="radio" name="${n}" value="${esc(d)}">${esc(d)}</label>`).join("");
+});
+const f=document.getElementById("f"),REQ=["trayectoria","nota","fortalecida","debil","preparacion"];
+const val=n=>{const e=f.querySelector(`[name="${n}"]:checked`);return e?e.value:""};
+const prog=()=>{const k=REQ.filter(val).length;document.getElementById("pt").textContent=`${k} de 5 obligatorias respondidas`;document.getElementById("pb").style.width=(k/5*100)+"%"};
+const ta=document.getElementById("mejora");
+try{const d=localStorage.getItem("pem-eval-draft");if(d&&!ta.value)ta.value=d}catch(e){}
+ta.addEventListener("input",()=>{document.getElementById("cnt").textContent=ta.value.length;try{localStorage.setItem("pem-eval-draft",ta.value)}catch(e){}});
+document.getElementById("cnt").textContent=ta.value.length;
+f.addEventListener("change",e=>{const q=e.target.closest(".q");if(q)q.classList.remove("err");prog()});
+
+let db=null,uid=null,ready=false;
+const timer=setTimeout(()=>{ready=true},10000);
+(async()=>{try{
+  db=await claude.use("db");const user=await claude.use("user");
+  if(db&&user){uid=await user.id();
+    try{const s=await db.doc("respuestas/"+uid).get();if(s.exists){fill(s.data())}}catch(e){}
+    loadAdmin();}
+}catch(e){db=null}finally{clearTimeout(timer);ready=true}})();
+
+function fill(d){
+  REQ.forEach(n=>{const e=[...f.querySelectorAll(`[name="${n}"]`)].find(i=>i.value===String(d[n]));if(e)e.checked=true});
+  if(d.mejora){ta.value=d.mejora;document.getElementById("cnt").textContent=ta.value.length}
+  prog();
+}
+const data=()=>({trayectoria:val("trayectoria"),nota:Number(val("nota")),fortalecida:val("fortalecida"),debil:val("debil"),preparacion:Number(val("preparacion")),mejora:ta.value.trim(),fecha:new Date().toLocaleString("es-CL")});
+const show=ok=>{f.style.display="none";const d=document.getElementById("done");d.style.display="block";
+  document.getElementById("fallback").style.display=ok?"none":"block";
+  if(!ok)document.getElementById("doneTxt").textContent="No fue posible guardar tu respuesta en línea desde este dispositivo. Copia tus respuestas y envíalas a la coordinación de la carrera.";
+  d.scrollIntoView({behavior:"smooth",block:"center"})};
+let last=null;
+f.addEventListener("submit",async e=>{
+  e.preventDefault();const msg=document.getElementById("msg");msg.textContent="";
+  const miss=REQ.filter(n=>!val(n));
+  f.querySelectorAll(".q").forEach(q=>q.classList.toggle("err",miss.includes(q.dataset.q)));
+  if(miss.length){msg.textContent=`Faltan ${miss.length} pregunta(s) obligatoria(s).`;f.querySelector(`[data-q="${miss[0]}"]`).scrollIntoView({behavior:"smooth",block:"center"});return}
+  last=data();const b=document.getElementById("send");b.disabled=true;b.textContent="Enviando…";
+  let ok=false;
+  if(!ready){await new Promise(r=>{const t=setInterval(()=>{if(ready){clearInterval(t);r()}},200)})}
+  if(db&&uid){try{await db.doc("respuestas/"+uid).set(last);ok=true}catch(err){ok=false}}
+  b.disabled=false;b.textContent="Enviar evaluación";
+  if(ok){try{localStorage.removeItem("pem-eval-draft")}catch(e){}}
+  show(ok);
+});
+document.getElementById("edit").addEventListener("click",()=>{document.getElementById("done").style.display="none";f.style.display="block";f.scrollIntoView({behavior:"smooth"})});
+const txt=d=>`Evaluación PEM UBB\n1. Trayectoria: ${d.trayectoria}\n2. Nota a la formación: ${d.nota}\n3. Dimensión más desarrollada: ${d.fortalecida}\n4. Dimensión menos desarrollada: ${d.debil}\n5. Preparación para ejercer (1-5): ${d.preparacion}\n6. Comentario: ${d.mejora||"(sin comentario)"}`;
+document.getElementById("copy").addEventListener("click",async()=>{const m=document.getElementById("copyMsg");
+  try{await navigator.clipboard.writeText(txt(last));m.textContent="Respuestas copiadas."}catch(e){m.textContent="No se pudo copiar automáticamente."}});
+
+let rows=[];
+async function loadAdmin(){
+  try{const s=await db.collection("respuestas").get();rows=s.docs.map(x=>x.data());}catch(e){return}
+  document.getElementById("admin").style.display="block";
+  const N=rows.length;document.getElementById("aTot").textContent=N?`${N} respuesta(s) recibida(s).`:"Aún no hay respuestas.";
+  if(!N)return;
+  const avg=k=>(rows.reduce((a,r)=>a+(+r[k]||0),0)/N).toFixed(1).replace(".",",");
+  const dist=(k,opts)=>opts.map(o=>{const c=rows.filter(r=>String(r[k])===String(o)).length;return `<div class="row"><span>${esc(o)}</span><div class="tr"><b style="width:${c/N*100}%"></b></div><span class="n">${c}</span></div>`}).join("");
+  const TR=["En el tiempo previsto (10 semestres)","1 a 2 semestres adicionales","Más de 2 semestres adicionales","Interrupciones (suspensión, cambio de plan u otra)"];
+  const com=rows.filter(r=>r.mejora).map(r=>`<p class="hint" style="border-left:3px solid var(--acc);padding-left:10px">${esc(r.mejora)}</p>`).join("");
+  document.getElementById("aBody").innerHTML=
+   `<h3>1. Trayectoria</h3>${dist("trayectoria",TR)}
+    <h3>2. Nota promedio a la formación: ${avg("nota")}</h3>${dist("nota",[1,2,3,4,5,6,7])}
+    <h3>3. Dimensión más desarrollada</h3>${dist("fortalecida",DIMS)}
+    <h3>4. Dimensión menos desarrollada</h3>${dist("debil",DIMS)}
+    <h3>5. Preparación promedio: ${avg("preparacion")} de 5</h3>${dist("preparacion",[1,2,3,4,5])}
+    <h3>6. Comentarios (${rows.filter(r=>r.mejora).length})</h3>${com||'<p class="hint">Sin comentarios.</p>'}`;
+}
+document.getElementById("csv").addEventListener("click",async()=>{
+  const q=v=>`"${String(v??"").replace(/"/g,'""')}"`;
+  const out=["fecha;trayectoria;nota;dimension_mas;dimension_menos;preparacion;comentario"].concat(rows.map(r=>[r.fecha,r.trayectoria,r.nota,r.fortalecida,r.debil,r.preparacion,r.mejora].map(q).join(";"))).join("\n");
+  const m=document.getElementById("csvMsg");try{await navigator.clipboard.writeText(out);m.textContent="CSV copiado. Pégalo en una planilla."}catch(e){m.textContent="No se pudo copiar."}
+});
+prog();
+}
+</script>
+</body>
+</html>
